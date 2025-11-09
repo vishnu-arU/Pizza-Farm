@@ -1,0 +1,53 @@
+import { Link } from 'react-router-dom';
+import LinkButton from '../../Ui/LinkButton';
+import Button from '../../Ui/Button'
+import CartItem from '../cart/CartItem'
+
+const fakeCart = [
+  {
+    pizzaId: 12,
+    name: 'Mediterranean',
+    quantity: 2,
+    unitPrice: 16,
+    totalPrice: 32,
+  },
+  {
+    pizzaId: 6,
+    name: 'Vegetale',
+    quantity: 1,
+    unitPrice: 13,
+    totalPrice: 13,
+  },
+  {
+    pizzaId: 11,
+    name: 'Spinach and Mushroom',
+    quantity: 1,
+    unitPrice: 15,
+    totalPrice: 15,
+  },
+];
+
+function Cart() {
+  const cart = fakeCart;
+
+  return (
+    <div className='py-4 px-3'>
+      {/* <Link to="/menu" className='text-sm text-blue-500 hover:text-blue-700 hover:underline'
+      >&larr; Back to menu</Link> */}
+      <LinkButton to="menu">&larr; Back to menu</LinkButton>
+
+      <h2 className='text-xl  font-semibold mt-7'>Your cart, %NAME%</h2>
+      <ul className='divide-y divide-stone-200  border-b mt-3'>
+        {cart.map((item)=><CartItem item={item} key={item.name}/>)}
+      </ul>
+
+      <div className='pl-4 pt-4 mt-6 space-x-4' >
+        <Button  type="primary" to="/order/new">Order pizzas</Button>
+        {/* <Link to="/order/new">Order pizzas</Link> */}
+        <Button type='secondary'>Clear cart</Button>
+      </div>
+    </div>
+  );
+}
+
+export default Cart;
